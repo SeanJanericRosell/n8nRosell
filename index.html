@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMAIL COMPOSER</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
+        
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #ffffff; /* deep warm base */
+        background-image: 
+            radial-gradient(at 100% 0%, hsla(18,100%,55%,0.4) 0, transparent 50%), 
+            radial-gradient(at 100% 100%, hsla(22,100%,60%,0.3) 0, transparent 50%), 
+            radial-gradient(at 0% 100%, hsla(15,100%,45%,0.3) 0, transparent 50%);
+        background-attachment: fixed;
+    }
+
+    .glass-form {
+        background: rgba(40, 15, 10, 0.6); 
+        backdrop-filter: blur(25px) saturate(180%);
+        -webkit-backdrop-filter: blur(25px) saturate(180%);
+        border: 1px solid rgba(255, 140, 80, 0.15);
+        border-radius: 24px;
+        padding: 40px;
+        width: 90%;
+        max-width: 420px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    h2 { 
+        color: #fff; 
+        text-align: center; 
+        margin-bottom: 25px; 
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        text-shadow: 0 0 15px rgba(255, 120, 60, 0.5); /* warm glow */
+    }
+
+    label { 
+        color: rgba(255, 200, 170, 0.8); 
+        font-size: 13px; 
+        font-weight: 500; 
+        margin-bottom: 8px; 
+        display: block; 
+        text-align: center;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 14px;
+        margin-bottom: 20px;
+        border: 1px solid rgba(255, 140, 80, 0.15);
+        border-radius: 12px;
+        background: rgba(30, 10, 5, 0.4);
+        color: #fff;
+        font-size: 15px;
+        transition: all 0.3s ease;
+    }
+
+    input::placeholder, textarea::placeholder { 
+        color: rgba(255, 180, 150, 0.3); 
+    }
+
+    input:focus, textarea:focus {
+        background: rgba(255, 120, 60, 0.08);
+        border-color: #ff7a3d; /* red-orange accent */
+        box-shadow: 0 0 12px rgba(255, 120, 60, 0.35);
+        outline: none;
+    }
+
+    textarea { 
+        height: 110px; 
+        resize: none; 
+    }
+
+    button {
+        width: 100%;
+        padding: 16px;
+        border: none;
+        border-radius: 12px;
+        background: #ff512f;
+        font-size: 16px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.3s;
+    }
+
+    button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(255, 120, 60, 0.5);
+    }
+
+    </style>
+</head>
+<body>
+
+    <div class="glass-form">
+        <h2>Compose Email</h2>
+        <form action="https://aikem.app.n8n.cloud/webhook/d26c87e9-3308-4b61-867b-9cb252b51457" method="POST">
+          
+            <label>Email</label>
+            <input type="email" name="email" placeholder="example@gmail.com" required> 
+
+            <label>Subject</label>
+            <input type="text" name="subject" placeholder="Enter subject line" required>
+
+            <label>Message</label>
+            <textarea name="message" placeholder="Type your message here..." required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+
+</body>
+</html>
